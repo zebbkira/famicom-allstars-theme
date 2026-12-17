@@ -1,0 +1,591 @@
+/* Built from src/theme.css by scripts/build-theme.mjs — edit src/theme.css, not this file. */
+@charset "UTF-8";
+/*
+ * Famicom All-Stars — A Restrained 1983 Famicom Industrial Theme for Obsidian
+ * Design discipline: 60% Neutral Warm Ivory / Soft Charcoal, 30% Ink Hierarchy,
+ * 10% Signature Famicom Burgundy & Champagne Gold.
+ * Pairs seamlessly with the Famicom All-Stars FX companion plugin,
+ * and stands completely on its own as a calm daily writing theme.
+ */
+
+/* @settings
+name: Famicom All-Stars · 红白机全明星
+id: famicom-allstars-theme-settings
+settings:
+  -
+    id: fc-intro
+    type: info-text
+    markdown: true
+    description: |
+      **Famicom All-Stars** 以 1983 年红白机工业设计为灵感：克制的暖象牙白机身（浅色）与低疲劳炭灰（暗色），仅以经典**酒红**与**香槟金**点缀结构。
+      搭配 **Famicom All-Stars FX** 插件，即可解锁吹卡带开机、马力欧打字、冒险岛滑板连击、吃豆人删字、沙罗曼蛇激光划词、顶金币、拉旗杆等全明星动效。
+  -
+    id: fc-sec-colors
+    title: 核心配色（红白金三色体系）
+    title.en: Core Palette
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: fc-bg-canvas
+    title: 编辑区主背景
+    title.en: Editor Canvas Background
+    description: 浅色默认 #f8f5ee（红白机暖象牙白），暗色默认 #16171c（柔和炭灰）
+    type: variable-themed-color
+    format: hex
+    default-light: '#f8f5ee'
+    default-dark: '#16171c'
+  -
+    id: fc-bg-chrome
+    title: 侧边栏与顶栏底色
+    title.en: Sidebar & Chrome Background
+    description: 浅色默认 #efebe2，暗色默认 #111217
+    type: variable-themed-color
+    format: hex
+    default-light: '#efebe2'
+    default-dark: '#111217'
+  -
+    id: fc-accent
+    title: 主强调色（红白机酒红）
+    title.en: Primary Accent (Famicom Burgundy)
+    description: 激活标签顶边、光标、链接、标题装饰与高亮
+    type: variable-themed-color
+    format: hex
+    default-light: '#9c222b'
+    default-dark: '#df5753'
+  -
+    id: fc-gold
+    title: 辅点缀色（香槟金属金）
+    title.en: Secondary Trim (Champagne Gold)
+    description: 机身金属条、卡带齿纹、问号砖与次级装饰
+    type: variable-themed-color
+    format: hex
+    default-light: '#b89342'
+    default-dark: '#d4af5a'
+  -
+    id: fc-sec-features
+    title: 红白机细节开关
+    title.en: Famicom Details
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: fc-gold-cart
+    title: 纪念金卡带配色
+    title.en: Anniversary Gold Cartridge Accent
+    description: 将主强调色切换为典雅纪念金（也可在插件中敲 Konami 秘籍解锁）
+    type: class-toggle
+    default: false
+  -
+    id: fc-crt-scanlines
+    title: 轻度 CRT 扫描线覆层
+    title.en: Subtle CRT Scanlines Overlay
+    description: 在全屏叠加极轻微的老电视扫描线质感（默认关闭）
+    type: class-toggle
+    default: false
+  -
+    id: fc-trim-off
+    title: 关闭顶部 4px 红白金机身装饰条
+    title.en: Disable Top Famicom Hardware Trim
+    type: class-toggle
+    default: false
+  -
+    id: fc-qbrick-off
+    title: 复选框改回简约方形（关闭 ? 问号砖样式）
+    title.en: Disable ?-Brick Task Checkboxes
+    type: class-toggle
+    default: false
+  -
+    id: fc-rpg-callout-off
+    title: Callout 关闭双线 RPG 边框
+    title.en: Disable RPG Double-Border Callouts
+    type: class-toggle
+    default: false
+*/
+
+/* ==========================================================================
+   1. Theme Tokens — Light (1983 Famicom Ivory Shell) & Dark (Soft Charcoal)
+   ========================================================================== */
+
+body.theme-light {
+  --fc-bg-canvas: #f8f5ee;
+  --fc-bg-chrome: #efebe2;
+  --fc-bg-elevated: #fcfbf7;
+  --fc-bg-code: #1d2028;
+  --fc-accent: #9c222b;
+  --fc-accent-hover: #b82a35;
+  --fc-accent-soft: rgba(156, 34, 43, 0.085);
+  --fc-accent-active: rgba(156, 34, 43, 0.13);
+  --fc-gold: #b89342;
+  --fc-gold-soft: rgba(184, 147, 66, 0.18);
+  --fc-border: #dfd8ca;
+  --fc-border-strong: #c8beac;
+  --fc-callout-bg: #f3eee3;
+  --fc-callout-border: #c9bfa9;
+
+  --background-primary: var(--fc-bg-canvas);
+  --background-primary-alt: var(--fc-bg-elevated);
+  --background-secondary: var(--fc-bg-chrome);
+  --background-secondary-alt: #e7e1d4;
+  --background-modifier-hover: var(--fc-accent-soft);
+  --background-modifier-active-hover: var(--fc-accent-active);
+  --background-modifier-border: var(--fc-border);
+  --background-modifier-border-hover: var(--fc-border-strong);
+  --background-modifier-border-focus: var(--fc-accent);
+  --background-modifier-form-field: var(--fc-bg-elevated);
+
+  --text-normal: #241f1c;
+  --text-muted: #685e53;
+  --text-faint: #968b7e;
+  --text-on-accent: #fcfbf7;
+  --text-accent: var(--fc-accent);
+  --text-accent-hover: var(--fc-accent-hover);
+  --text-selection: rgba(184, 147, 66, 0.28);
+
+  --interactive-normal: var(--fc-bg-elevated);
+  --interactive-hover: #f3eee2;
+  --interactive-accent: var(--fc-accent);
+  --interactive-accent-hover: var(--fc-accent-hover);
+
+  --caret-color: var(--fc-accent);
+  --code-background: #f1ece0;
+  --code-normal: #322a24;
+  --blockquote-border-color: var(--fc-gold);
+  --hr-color: var(--fc-border);
+  --link-color: var(--fc-accent);
+  --link-color-hover: var(--fc-accent-hover);
+  --link-unresolved-color: #9e7b6a;
+
+  --tag-background: var(--fc-accent-soft);
+  --tag-background-hover: var(--fc-accent);
+  --tag-color: var(--fc-accent);
+  --tag-color-hover: #fcfbf7;
+  --tag-border-color: rgba(156, 34, 43, 0.22);
+  --tag-border-width: 1px;
+
+  --nav-item-background-hover: var(--fc-accent-soft);
+  --nav-item-background-active: var(--fc-accent-active);
+  --nav-item-color: #554c43;
+  --nav-item-color-hover: #241f1c;
+  --nav-item-color-active: var(--fc-accent);
+
+  --tab-container-background: var(--fc-bg-chrome);
+  --tab-background-active: var(--fc-bg-canvas);
+  --tab-text-color: #7c7267;
+  --tab-text-color-active: #241f1c;
+  --tab-text-color-focused-active: #241f1c;
+  --tab-outline-color: var(--fc-border);
+
+  --titlebar-background: var(--fc-bg-chrome);
+  --titlebar-background-focused: var(--fc-bg-chrome);
+  --ribbon-background: var(--fc-bg-chrome);
+  --ribbon-background-collapsed: var(--fc-bg-chrome);
+  --status-bar-background: var(--fc-bg-chrome);
+  --status-bar-border-color: var(--fc-border);
+  --status-bar-text-color: #6f655a;
+
+  --h1-color: #241f1c;
+  --h2-color: var(--fc-accent);
+  --h3-color: #362e29;
+  --h4-color: #4f463e;
+  --bold-color: #6e1a21;
+  --italic-color: #5b4d3f;
+
+  --scrollbar-thumb-bg: #cfc6b4;
+  --scrollbar-active-thumb-bg: var(--fc-accent);
+}
+
+body.theme-dark {
+  --fc-bg-canvas: #16171c;
+  --fc-bg-chrome: #111217;
+  --fc-bg-elevated: #1c1e26;
+  --fc-bg-code: #0e1015;
+  --fc-accent: #df5753;
+  --fc-accent-hover: #f06d69;
+  --fc-accent-soft: rgba(223, 87, 83, 0.11);
+  --fc-accent-active: rgba(223, 87, 83, 0.17);
+  --fc-gold: #d4af5a;
+  --fc-gold-soft: rgba(212, 175, 90, 0.18);
+  --fc-border: #272a36;
+  --fc-border-strong: #373b4c;
+  --fc-callout-bg: #181c29;
+  --fc-callout-border: #364160;
+
+  --background-primary: var(--fc-bg-canvas);
+  --background-primary-alt: var(--fc-bg-elevated);
+  --background-secondary: var(--fc-bg-chrome);
+  --background-secondary-alt: #0d0e13;
+  --background-modifier-hover: var(--fc-accent-soft);
+  --background-modifier-active-hover: var(--fc-accent-active);
+  --background-modifier-border: var(--fc-border);
+  --background-modifier-border-hover: var(--fc-border-strong);
+  --background-modifier-border-focus: var(--fc-accent);
+  --background-modifier-form-field: var(--fc-bg-elevated);
+
+  --text-normal: #ebe6dc;
+  --text-muted: #a39d92;
+  --text-faint: #6f6b64;
+  --text-on-accent: #16171c;
+  --text-accent: var(--fc-accent);
+  --text-accent-hover: var(--fc-accent-hover);
+  --text-selection: rgba(212, 175, 90, 0.26);
+
+  --interactive-normal: var(--fc-bg-elevated);
+  --interactive-hover: #242733;
+  --interactive-accent: var(--fc-accent);
+  --interactive-accent-hover: var(--fc-accent-hover);
+
+  --caret-color: var(--fc-accent);
+  --code-background: #101218;
+  --code-normal: #e4dfd4;
+  --blockquote-border-color: var(--fc-gold);
+  --hr-color: var(--fc-border);
+  --link-color: var(--fc-accent);
+  --link-color-hover: var(--fc-accent-hover);
+  --link-unresolved-color: #9e7f76;
+
+  --tag-background: var(--fc-accent-soft);
+  --tag-background-hover: var(--fc-accent);
+  --tag-color: var(--fc-accent);
+  --tag-color-hover: #16171c;
+  --tag-border-color: rgba(223, 87, 83, 0.28);
+  --tag-border-width: 1px;
+
+  --nav-item-background-hover: var(--fc-accent-soft);
+  --nav-item-background-active: var(--fc-accent-active);
+  --nav-item-color: #b4aea3;
+  --nav-item-color-hover: #ebe6dc;
+  --nav-item-color-active: var(--fc-accent);
+
+  --tab-container-background: var(--fc-bg-chrome);
+  --tab-background-active: var(--fc-bg-canvas);
+  --tab-text-color: #848078;
+  --tab-text-color-active: #ebe6dc;
+  --tab-text-color-focused-active: #ebe6dc;
+  --tab-outline-color: var(--fc-border);
+
+  --titlebar-background: var(--fc-bg-chrome);
+  --titlebar-background-focused: var(--fc-bg-chrome);
+  --ribbon-background: var(--fc-bg-chrome);
+  --ribbon-background-collapsed: var(--fc-bg-chrome);
+  --status-bar-background: var(--fc-bg-chrome);
+  --status-bar-border-color: var(--fc-border);
+  --status-bar-text-color: #8f8a81;
+
+  --h1-color: #f3efe6;
+  --h2-color: var(--fc-accent);
+  --h3-color: #e4decb;
+  --h4-color: #c7c0b3;
+  --bold-color: #f2b483;
+  --italic-color: #c9beab;
+
+  --scrollbar-thumb-bg: #2f3344;
+  --scrollbar-active-thumb-bg: var(--fc-accent);
+}
+
+/* Konami 30-Lives / Style Settings Anniversary Gold Cartridge Mode */
+body.fc-gold-cart.theme-light {
+  --fc-accent: #a67810;
+  --fc-accent-hover: #bf8b14;
+  --fc-accent-soft: rgba(166, 120, 16, 0.11);
+  --fc-accent-active: rgba(166, 120, 16, 0.17);
+  --fc-gold: #cfa028;
+  --bold-color: #8c6208;
+}
+
+body.fc-gold-cart.theme-dark {
+  --fc-accent: #e0b43c;
+  --fc-accent-hover: #f2c852;
+  --fc-accent-soft: rgba(224, 180, 60, 0.13);
+  --fc-accent-active: rgba(224, 180, 60, 0.2);
+  --fc-gold: #f5d168;
+  --bold-color: #f5d168;
+}
+
+/* ==========================================================================
+   2. 1983 Famicom 4px Hardware Trim (Top Edge)
+   ========================================================================== */
+
+body:not(.fc-trim-off) .app-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fc-accent) 0 72%, var(--fc-gold) 72% 100%);
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3. Restrained Cartridge Tabs
+   ========================================================================== */
+
+.workspace-tab-header {
+  border-radius: 5px 5px 0 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.workspace-tab-header.is-active {
+  border-top: 2px solid var(--fc-accent);
+  box-shadow: inset 0 1px 0 var(--fc-gold-soft);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+/* Subtle cartridge grip notches on the active tab */
+.workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 11px;
+  margin-right: 6px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--fc-gold) 0 1.5px,
+    transparent 1.5px 3.5px
+  );
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   4. Sidebar File Explorer (Quiet 9999-in-1 List Feel)
+   ========================================================================== */
+
+.nav-file-title,
+.nav-folder-title {
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.nav-file-title.is-active {
+  border-left-color: var(--fc-accent);
+  font-weight: 600;
+}
+
+.nav-file-title.is-active .nav-file-title-content::before {
+  content: "▶ ";
+  font-size: 0.72em;
+  color: var(--fc-accent);
+  margin-right: 2px;
+}
+
+/* ==========================================================================
+   5. Editorial Typography & Famicom Accent Rules
+   ========================================================================== */
+
+.inline-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--fc-accent) 0 88px,
+    var(--fc-gold) 88px 136px,
+    var(--fc-border) 136px 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  font-weight: 700;
+  border-bottom: 1px solid var(--fc-border);
+  padding-bottom: 4px;
+}
+
+/* Clean wikilinks with subtle champagne-gold dashed underline */
+.markdown-rendered a.internal-link,
+.cm-hmd-internal-link {
+  text-decoration: none;
+  border-bottom: 1px dashed var(--fc-gold);
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.markdown-rendered a.internal-link:hover,
+.cm-hmd-internal-link:hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--fc-accent);
+}
+
+/* Soft burgundy pills for tags */
+a.tag,
+.cm-hashtag {
+  border-radius: 99px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+/* Subtle Famicom Horizontal Rule */
+.markdown-rendered hr,
+.cm-line.hr hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--fc-border-strong) 18%,
+    var(--fc-gold) 50%,
+    var(--fc-border-strong) 82%,
+    transparent 100%
+  );
+  margin: 24px 0;
+}
+
+/* ==========================================================================
+   6. Refined ?-Brick Task Checkboxes
+      Unchecked = hollow gold-bordered ? tile (clearly pending)
+      Checked   = solid Famicom accent fill + crisp checkmark (clearly done)
+   ========================================================================== */
+
+body:not(.fc-qbrick-off) input[type="checkbox"].task-list-item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  border: 1.5px solid var(--fc-gold);
+  background: var(--fc-gold-soft);
+  box-shadow: none;
+  position: relative;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body:not(.fc-qbrick-off) input[type="checkbox"].task-list-item-checkbox::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--fc-gold);
+  line-height: 1;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+body:not(.fc-qbrick-off) input[type="checkbox"].task-list-item-checkbox:hover {
+  transform: translateY(-1px);
+  border-color: var(--fc-accent);
+  background: var(--fc-accent-soft);
+}
+
+body:not(.fc-qbrick-off) input[type="checkbox"].task-list-item-checkbox:hover::after {
+  color: var(--fc-accent);
+}
+
+body:not(.fc-qbrick-off) input[type="checkbox"].task-list-item-checkbox:checked {
+  background: var(--fc-accent);
+  border-color: var(--fc-accent);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+body:not(.fc-qbrick-off) input[type="checkbox"].task-list-item-checkbox:checked::after {
+  content: "✓";
+  color: var(--text-on-accent);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   7. Restrained RPG Double-Border Callouts
+   ========================================================================== */
+
+body:not(.fc-rpg-callout-off) .callout {
+  background-color: var(--fc-callout-bg);
+  border: 3px double var(--fc-callout-border);
+  border-radius: 5px;
+  padding: 12px 16px;
+}
+
+body:not(.fc-rpg-callout-off) .callout-title {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--fc-accent);
+}
+
+/* ==========================================================================
+   8. Editorial High-Score Tables & Code Blocks
+   ========================================================================== */
+
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown-rendered thead th {
+  font-family: var(--font-monospace);
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--fc-accent);
+  background: transparent;
+}
+
+.markdown-rendered td {
+  border-bottom: 1px solid var(--fc-border);
+}
+
+.markdown-rendered tbody tr:hover td {
+  background-color: var(--fc-accent-soft);
+}
+
+.markdown-rendered pre,
+.HyperMD-codeblock {
+  border-radius: 5px;
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--fc-border);
+}
+
+/* ==========================================================================
+   9. Slim Status Bar HUD
+   ========================================================================== */
+
+.status-bar {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  border-top: 1px solid var(--fc-border);
+}
+
+/* ==========================================================================
+   10. Optional Subtle CRT Scanlines (Off by default)
+   ========================================================================== */
+
+body.fc-crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.08) 0 2px,
+      transparent 2px 4px
+    ),
+    radial-gradient(circle at center, transparent 68%, rgba(0, 0, 0, 0.18) 100%);
+}
